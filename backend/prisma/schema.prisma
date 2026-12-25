@@ -33,14 +33,18 @@ model User {
   password     String
   refreshToken RefreshToken[]
 
+  //related to post
+  likes     Like[]
+  comments  Comment[]
+  bookmarks Bookmark[]
+  posts     Post[]
+
   // relations
   // connections Connection[]
   section Section?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
-  @@index([id, name])
 }
 
 model RefreshToken {
@@ -60,7 +64,7 @@ model RefreshToken {
 model Section {
   id        String     @id @default(cuid())
   userId    String     @unique
-  Position  Position?
+  position  Position?
   education Education?
   skillSet  SkillSet[]
 
@@ -92,7 +96,7 @@ model Position {
   organization   String?
   location       String?
   locationType   LocationType?
-  EmploymentType EmploymentType?
+  employmentType EmploymentType?
   startMonth     DateTime?
   startYear      DateTime?
 
@@ -100,8 +104,6 @@ model Position {
   updatedAt DateTime @updatedAt
   //relations
   section   Section  @relation(fields: [sectionId], references: [id])
-
-  @@index([id])
 }
 
 model Education {
@@ -134,4 +136,80 @@ model SkillSet {
   // relations
   section Section @relation(fields: [sectionId], references: [id], onDelete: Cascade)
   skill   Skill   @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@unique([sectionId, skillId]) // no same multiple skill can be added to the skillset
+}
+
+model Post {
+  id          String   @id @default(cuid())
+  ownerId     String //take profilePic,name,position from here
+  description String?
+  images      String[] @default([]) // can't be optional here (add the default value)
+  video       String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // relations
+
+  likes     Like[]
+  comments  Comment[]
+  bookmarks Bookmark[]
+  owner     User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+}
+
+model Like {
+  id        String  @id @default(cuid())
+  userId    String
+  postId    String?
+  commentId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // relations
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post    Post?    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  comment Comment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  //Here this like model stores like for both post and a comment so both are optional here. Since postgre takes without ? to be required. 
+
+  @@unique([userId, postId])
+  @@unique([userId, commentId]) // only one user can like on a post and a comment
+}
+
+model Comment {
+  id       String  @id @default(cuid())
+  content  String?
+  postId   String
+  userId   String
+  parentId String? // this is optional and is for if this comment is a reply -> hence referencing to the parent comment
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // relations
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // related to post
+  likes   Like[]
+  replies Comment[] @relation("commentReplies")
+  parent  Comment?  @relation("commentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+
+  @@index([userId, postId])
+  @@index([postId, createdAt])
+  @@index([parentId])
+}
+
+model Bookmark {
+  id     String @id @default(cuid())
+  postId String
+  userId String
+
+  //relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId]) //only one bookmark by one user in one post
 }
