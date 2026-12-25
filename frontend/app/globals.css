@@ -27,10 +27,13 @@ body {
   body {
   }
   h1 {
-    @apply text-black text-5xl;
+    @apply text-black text-2xl sm:text-3xl md:text-4xl xl:text-5xl;
   }
   h3 {
     @apply text-xl;
+  }
+  h5 {
+    @apply text-xs lg:text-sm;
   }
 }
 
@@ -39,7 +42,20 @@ body {
     @apply flex flex-row gap-3 rounded-3xl px-4 py-3 items-center  text-gray-800 hover:bg-primary-color
     hover:cursor-pointer transition-all duration-200 ease-in-out;
   }
+
+  /* bottomNavItems {
+    @apply flex flex-col flex-1 gap-3 rounded-3xl px-4 py-3 justify-center items-center  text-gray-800 hover:bg-primary-color
+    hover:cursor-pointer transition-all duration-200 ease-in-out;
+  } */
   .group_hover_style {
-    @apply group-hover:text-secondary-color transition;
+    @apply group-hover:text-secondary-color transition-all duration-200 ease-in-out;
+  }
+  /* for the bottom nav */
+  .active_style {
+    @apply text-secondary-color transition-all duration-200 ease-in-out;
+  }
+
+  .navContent {
+    @apply text-sm sm:text-base md:text-xl;
   }
 }

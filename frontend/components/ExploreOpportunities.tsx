@@ -5,15 +5,15 @@ import React from "react";
 
 const ExploreOpportunities = () => {
   return (
-    <div className="relative w-full h-full  rounded-3xl">
+    <div className="relative w-full h-[200px] lg:h-[350px]  rounded-3xl bg-red-500 overflow-hidden">
       <Image
         src="/opportunities.jpeg"
         width={1200}
         height={200}
         alt="opportunities"
-        className="w-full absolute top-0 -z-10 bg-cover"
+        className="w-full h-full object-cover object-center"
       />
-      <div className="w-full flex flex-col  gap-5 px-10">
+      <div className="absolute top-0 w-full  h-full flex flex-col justify-center gap-5 px-10">
         <h1 className="font-bold">
           Build. Connect. <span className="text-fourth-color">Grow</span> .
         </h1>
