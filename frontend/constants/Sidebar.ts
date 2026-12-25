@@ -24,7 +24,6 @@ export const navItems: NavItems[] = [
     label: "Jobs",
     href: "/jobs",
     icon: Briefcase,
-    mobile: false,
     desktop: true,
   },
   {

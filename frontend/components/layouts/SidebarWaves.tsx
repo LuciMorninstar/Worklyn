@@ -3,7 +3,7 @@ export default function SidebarWaves() {
     <svg
       viewBox="0 0 240 160"
       preserveAspectRatio="none"
-      className="pointer-events-none absolute bottom-0 left-0 h-40 w-full"
+      className="pointer-events-none absolute bottom-0 left-0 h-35 w-59"
       aria-hidden="true"
     >
       {/* light back wave */}
