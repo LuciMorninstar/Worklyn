@@ -20,7 +20,7 @@ const PostInput = () => {
         <div className="w-full  border border-gray-700 rounded-3xl lg:px-4 lg:py-2 flex flex-col justify-center ">
           <input
             type="text"
-            value=""
+            value="text"
             placeholder="What's on your mind?"
             className="w-full h-full outline-none"
           />
