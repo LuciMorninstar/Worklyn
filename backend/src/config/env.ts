@@ -12,5 +12,6 @@ export const env = z
     ACCESS_TOKEN_SECRET: z.string().min(32),
     REFRESH_TOKEN_SECRET: z.string().min(32),
     CLIENT_URL: z.url(),
+    REDIS_URL: z.string(),
   })
   .parse(process.env);
