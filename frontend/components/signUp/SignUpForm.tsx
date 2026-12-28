@@ -15,6 +15,7 @@ const SignUpForm = () => {
     name: "",
     email: "",
     password: "",
+    confirmPassword: "",
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -90,6 +91,17 @@ const SignUpForm = () => {
             type="password"
             placeholder="Password"
             value={formData.password}
+          />
+        </div>
+        <div className="relative w-full h-fit border rounded-3xl border-gray-300 flex flex-row items-center gap-4">
+          <Lock className="absolute left-2     " />
+          <input
+            name="confirmPassword"
+            onChange={handleChange}
+            className="w-full h-full pl-10 py-3 outline-none text-md placeholder:text-md"
+            type="password"
+            placeholder="Confirm Password"
+            value={formData.confirmPassword}
           />
         </div>
 
