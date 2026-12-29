@@ -5,7 +5,7 @@ import React from "react";
 
 const ExploreOpportunities = () => {
   return (
-    <div className="relative w-full h-[200px] lg:h-[350px]  rounded-3xl bg-red-500 overflow-hidden">
+    <div className="relative w-full h-[200px] lg:h-[350px]  lg:rounded-3xl bg-red-500 overflow-hidden">
       <Image
         src="/opportunities.jpeg"
         width={1200}

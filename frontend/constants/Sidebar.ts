@@ -43,3 +43,15 @@ export const navItems: NavItems[] = [
   },
   { label: "Profile", href: "/profile", icon: User },
 ];
+
+interface TopNavItems {
+  name: string;
+  path: string;
+  icon?: LucideIcon;
+}
+
+export const topNavItems: TopNavItems[] = [
+  { name: "Search", path: "/search", icon: Search },
+  { name: "Notifications", path: "/notifications", icon: Bell },
+  { name: "Profile", path: "/my-profile" },
+];
