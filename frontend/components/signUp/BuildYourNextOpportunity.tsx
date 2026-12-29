@@ -12,27 +12,32 @@ const BuildYourNextOpportunity = () => {
     { name: "Discover opportunities", icon: Briefcase },
   ];
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-2 lg:gap-4">
       <h2 className="font-bold">
         Build your <br />
-        <p className="text-lg sm:text-xl md:text-2xl xl:text-3xl">
+        <p className="">
           next <span className="text-fourth-color">opportunity.</span>{" "}
         </p>
       </h2>
-      <p className="text-md font-md">
+      <p className="text-sm sm:text-md lg:text-lg xl:text-xl  font-medium">
         Connect with professionals,share your work, and find opportunities that
         move your career forward.
       </p>
-      <div className="hidden lg:block flex flex-col gap-3">
+      <div className="hidden lg:flex flex-col gap-3 ">
         {items.map((item) => {
           const Icon = item?.icon;
 
           return (
-            <div className="flex flex-row gap-3 items-center" key={item?.name}>
+            <div
+              className="flex flex-row gap-3 lg:gap-4 items-center"
+              key={item?.name}
+            >
               <div className="bg-primary-color p-3 rounded-2xl">
                 <Icon className="text-md text-fourth-color" />
               </div>
-              <span className="font-semibold">{item?.name}</span>
+              <span className="font-semibold text-md lg:text-lg xl:text-lg">
+                {item?.name}
+              </span>
             </div>
           );
         })}

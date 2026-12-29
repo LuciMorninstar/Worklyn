@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: rgb(251, 250, 246);
+  --background: #f9faf6;
   --foreground: #171717;
 }
 
@@ -16,12 +16,14 @@ body {
 }
 
 @theme {
-  --color-primary-color: #fcfaf6; /*main app background*/
-  --color-surface-background: #ffffff;
-  --color-soft-green-background: #e3f1e7;
-  --color-secondary-color: rgb(22, 131, 75);
+  --color-main-color: #f9faf6; /*main app background*/
+  --color-surface-background: #ffffff; /*form-bg*/
+  --color-primary-color: #087f5b;
+  --color-secondary-color: #065f46;
   --color-tertiary-color: rgb(225, 239, 223);
   --color-fourth-color: rgb(5, 57, 29);
+  --color-fifth-color: #e6f4ec; /*unselected button*/
+
   --color-text-primary-color: rgb(168, 169, 169);
 }
 
@@ -32,16 +34,16 @@ body {
     @apply text-black text-2xl sm:text-3xl md:text-4xl xl:text-5xl;
   }
   h2 {
-    @apply text-black text-xl sm:text-2xl md:text-3xl xl:text-4xl;
+    @apply text-black text-3xl sm:text-2xl md:text-3xl xl:text-4xl 2xl:text-5xl;
   }
   h3 {
-    @apply text-xl;
+    @apply text-xl md:text-2xl lg:text-3xl;
   }
   h4 {
     @apply text-black text-lg sm:text-xl md:text-2xl xl:text-3xl;
   }
   h6 {
-    @apply text-xs lg:text-sm;
+    @apply text-xs md:text-sm lg:text-base xl:text-lg;
   }
 }
 
@@ -65,5 +67,8 @@ body {
 
   .navContent {
     @apply text-sm sm:text-base md:text-xl;
+  }
+  .form {
+    @apply relative w-full h-fit border rounded-3xl border-gray-300 flex flex-row items-center gap-4;
   }
 }

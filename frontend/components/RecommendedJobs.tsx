@@ -43,7 +43,7 @@ const recommendedJobs: RecommendedJobs[] = [
 
 const RecommendedJobs = () => {
   return (
-    <div className="bg-primary-color border border-gray-300 rounded-3xl p-4 flex flex-col gap-4 overflow-y-auto">
+    <div className="bg-main-color border border-gray-300 rounded-3xl p-4 flex flex-col gap-4 overflow-y-auto">
       <h3 className="flex flex-row items-center gap-4 font-semibold">
         <Briefcase className="text-fourth-color" />
         <span>Recommended Jobs</span>
