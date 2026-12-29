@@ -1,13 +1,16 @@
 import CityWaves from "@/components/layouts/CityWaves";
+import SignUpWaves from "@/components/layouts/SignUpWaves.";
 import BuildYourNextOpportunity from "@/components/signUp/BuildYourNextOpportunity";
 import SignUpForm from "@/components/signUp/SignUpForm";
+import ToggleMode from "@/components/ToggleMode";
 import Image from "next/image";
 import React from "react";
 
 const SignUpPage = () => {
   return (
-    <div className="h-screen w-full">
-      <div className="w-full lg:max-w-7xl mx-auto p-4 h-screen ">
+    <div className="relative h-screen w-full">
+      <SignUpWaves className="absolute top-0 left-0 -z-50" />
+      <div className="w-full lg:max-w-7xl mx-auto p-4 h-screen  lg:flex lg:flex-row   lg:justify-center ">
         <div className="flex flex-col lg:flex-col gap-2 lg:gap-8">
           {/* first part */}
           <div className="flex flex-row justify-between ">
@@ -18,14 +21,14 @@ const SignUpPage = () => {
                 width={240}
                 height={60}
                 alt="logo"
-                className="w-40 h-auto"
+                className="w-40 sm:w-50 h-auto"
               />
             </div>
             {/* logo */}
-            <div>Theme Toggle</div>
+            <ToggleMode />
           </div>
           {/* first part */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:h-[calc(100vh-200px)]  lg:h-[calc(100vh-400px)]  sm:justify-center sm:items-center">
             {/* second part */}
             <BuildYourNextOpportunity />
             {/* second part */}
@@ -37,7 +40,7 @@ const SignUpPage = () => {
           </div>
         </div>
       </div>
-      <CityWaves />
+      <CityWaves className="absolute bottom-0 -z-50" />
     </div>
   );
 };

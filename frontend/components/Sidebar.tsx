@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { navItems } from "@/constants/Sidebar";
 import CompleteProfile from "./CompleteProfile";
+import ToggleMode from "./ToggleMode";
 
 const Sidebar = () => {
   const NAVITEMS = navItems.filter((item) => item.desktop !== false);
@@ -32,6 +33,9 @@ const Sidebar = () => {
       </div>
       {/* sidebarItems */}
       <CompleteProfile />
+      <div className=" w-full text-right pr-6">
+        <ToggleMode />
+      </div>
     </div>
   );
 };
