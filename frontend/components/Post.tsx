@@ -1,13 +1,14 @@
 import Image from "next/image";
 import profile from "../public/profile.png";
-import { Verified } from "lucide-react";
+import { Dot, Verified } from "lucide-react";
+import PostActions from "./PostActions";
 
 const Post = () => {
   return (
-    <div className="border border-gray-700 rounded-3xl px-3 py-2">
+    <div className="border border-gray-700 rounded-3xl px-3 pt-2">
       {/* 1st section -> owner profile */}
       <div className="flex flex-row gap-2">
-        <div className="size-12 rounded-full overflow-hidden bg-green-500">
+        <div className="size-12 rounded-full overflow-hidden ">
           <Image
             src={profile}
             width={400}
@@ -23,7 +24,11 @@ const Post = () => {
           </div>
           <div className="flex flex-row gap-2">
             <h6>Software Enginner</h6>
-            <span> . 2h ago</span>
+            <span className="flex flex-row items-center">
+              {" "}
+              <Dot />
+              <span>2h ago</span>
+            </span>
           </div>
         </div>
       </div>
@@ -52,6 +57,10 @@ const Post = () => {
           className="max-h-[300px] lg:max-h-[400px] w-auto"
         />
       </div>
+
+      {/* postActions */}
+      <PostActions />
+      {/* postActions */}
     </div>
   );
 };

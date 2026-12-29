@@ -16,7 +16,9 @@ body {
 }
 
 @theme {
-  --color-primary-color: rgb(219, 236, 215);
+  --color-primary-color: #fcfaf6; /*main app background*/
+  --color-surface-background: #ffffff;
+  --color-soft-green-background: #e3f1e7;
   --color-secondary-color: rgb(22, 131, 75);
   --color-tertiary-color: rgb(225, 239, 223);
   --color-fourth-color: rgb(5, 57, 29);

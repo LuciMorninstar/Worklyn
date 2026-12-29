@@ -1,5 +1,7 @@
 import BottomNav from "@/components/BottomNav";
 import SidebarWaves from "@/components/layouts/SidebarWaves";
+import NavBarLaptop from "@/components/NavBarLaptop";
+import NavBarMobile from "@/components/NavBarMobile";
 import Sidebar from "@/components/Sidebar";
 
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
@@ -10,9 +12,10 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
         <SidebarWaves />
       </aside>
 
-      <div className="flex flex-col gap-2">
-        <p>Navbar</p>
-        <main className="px-4 py-4 pb-10 lg:pb-4  overflow-y-scroll">
+      <div className="flex flex-col gap-0 lg:gap-2">
+        <NavBarMobile />
+        <NavBarLaptop />
+        <main className="px-0 lg:px-4 py-4 pb-10 lg:pb-4  overflow-y-scroll">
           {children}
         </main>
       </div>

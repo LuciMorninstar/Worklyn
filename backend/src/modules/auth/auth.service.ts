@@ -1,0 +1,65 @@
+import { generateAccessToken, generateRefreshToken } from "../../utils/jwt";
+import { tokenRepository } from "./token.repository";
+import type { LogInInput, SignUpInput } from "./auth.schema";
+import { userRepository } from "./user.repository";
+import { AppError } from "../../utils/AppError";
+import bcrypt from "bcryptjs";
+
+const createSession = async (userId: string) => {
+  const accessToken = generateAccessToken(userId);
+  const refreshToken = generateRefreshToken(userId);
+  //also save the refresh token to the redis so,
+  await tokenRepository.save(userId, refreshToken);
+
+  return { accessToken, refreshToken };
+};
+
+// create multiple functions inside the authService
+export const authService = {
+  async signUp({ name, email, password, confirmPassword }: SignUpInput) {
+    if (await userRepository.findByEmail(email)) {
+      throw new AppError("Email Already Exists!", 409);
+    }
+    if (password !== confirmPassword) {
+      throw new AppError("Passwords do not match", 400);
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 12);
+    const user = await userRepository.create({
+      name,
+      email,
+      password: hashedPassword,
+    });
+
+    return { user, ...(await createSession(user.id)) };
+    // return user data along with the accessToken and refreshToken
+  },
+
+  async login({ email, password }: LogInInput) {
+    const existingEmail = await userRepository.findByEmail(email);
+
+    if (
+      !existingEmail ||
+      !(await bcrypt.compare(password, existingEmail.password))
+    ) {
+      throw new AppError("Invalid email or password", 401);
+    }
+
+    // const { password: _, ...user } = existingEmail;
+    // // here ...user means besies the password in the data object all the others things such as name,email shall be put into user object and we are returning that user object and also passing the user.id to createSession
+    // return { user, ...(await createSession(user.id)) };
+    // --------------or do this----------
+    const user = {
+      id: existingEmail?.id,
+      name: existingEmail?.name,
+      role: existingEmail?.role,
+    };
+
+    const session = await createSession(user?.id);
+    return {
+      user,
+      accessToken: session.accessToken,
+      refreshToken: session.refreshToken,
+    };
+  },
+};
