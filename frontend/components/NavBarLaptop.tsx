@@ -7,7 +7,7 @@ import Link from "next/link";
 const NavBarLaptop = () => {
   const laptopNavItems = topNavItems.filter((i) => i.laptop === true);
   return (
-    <div className="hidden lg:block w-full bg-red-500 py-2 px-2 flex flex-row justify-between items-center">
+    <div className="hidden lg:block w-full  py-2 px-2 flex flex-row justify-between items-center">
       <div className="flex flex-row gap-4">
         {laptopNavItems.map((nav) => {
           const Icon = nav?.icon;

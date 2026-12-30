@@ -17,7 +17,6 @@ const ToggleMode = () => {
 
     localStorage.setItem("isDarkMode", JSON.stringify(isDarkMode));
   }, [isDarkMode]);
-  s;
   return (
     <button onClick={() => setIsDarkMode((prev) => !prev)} className="">
       {isDarkMode ? (
