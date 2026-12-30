@@ -5,11 +5,15 @@ import { clearCookies, setCookies } from "../../utils/cookies";
 
 export const authController = {
   async signUp(req: Request, res: Response) {
+    console.log("1");
     const { user, accessToken, refreshToken } = await authService.signUp(
       signUpSchema.parse(req.body),
     );
+    console.log("2");
     setCookies(res, accessToken, refreshToken);
+    console.log("3");
     res.status(201).json({ success: true, user });
+    console.log("4");
   },
 
   async login(req: Request, res: Response) {
@@ -33,6 +37,7 @@ export const authController = {
     res.json({ sucess: true });
   },
 
+  // this user is coming through middleware to get authenticated user.
   me(req: Request, res: Response) {
     res.json({ success: true, user: req.user });
   },

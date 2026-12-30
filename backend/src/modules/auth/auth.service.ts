@@ -22,6 +22,9 @@ const createSession = async (userId: string) => {
 // create multiple functions inside the authService
 export const authService = {
   async signUp({ name, email, password, confirmPassword }: SignUpInput) {
+    if (!name || !email || !password || !confirmPassword) {
+      throw new AppError("All fields are required", 400);
+    }
     if (await userRepository.findByEmail(email)) {
       throw new AppError("Email Already Exists!", 409);
     }
@@ -30,14 +33,16 @@ export const authService = {
     }
 
     const hashedPassword = await bcrypt.hash(password, 12);
+
     const user = await userRepository.create({
       name,
       email,
       password: hashedPassword,
     });
 
-    return { user, ...(await createSession(user.id)) };
-    // return user data along with the accessToken and refreshToken
+    const session = await createSession(user.id);
+
+    return { user, ...session };
   },
 
   async login({ email, password }: LogInInput) {
