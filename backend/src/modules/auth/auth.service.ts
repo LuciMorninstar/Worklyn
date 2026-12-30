@@ -1,9 +1,14 @@
-import { generateAccessToken, generateRefreshToken } from "../../utils/jwt";
+import {
+  generateAccessToken,
+  generateRefreshToken,
+  verifyRefreshToken,
+} from "../../utils/jwt";
 import { tokenRepository } from "./token.repository";
 import type { LogInInput, SignUpInput } from "./auth.schema";
 import { userRepository } from "./user.repository";
 import { AppError } from "../../utils/AppError";
 import bcrypt from "bcryptjs";
+import { verify } from "node:crypto";
 
 const createSession = async (userId: string) => {
   const accessToken = generateAccessToken(userId);
@@ -61,5 +66,28 @@ export const authService = {
       accessToken: session.accessToken,
       refreshToken: session.refreshToken,
     };
+  },
+
+  async refresh(token?: string) {
+    if (!token) throw new AppError("No refresh Token", 401);
+    const { userId } = verifyRefreshToken(token);
+
+    if ((await tokenRepository.get(userId))! == token) {
+      throw new AppError("Invalid refresh token", 401);
+    }
+
+    return generateAccessToken(userId);
+  },
+
+  async logout(token?: string) {
+    if (!token) return;
+    let userId: string;
+
+    try {
+      userId = verifyRefreshToken(token).userId;
+    } catch {
+      return;
+    }
+    await tokenRepository.remove(userId);
   },
 };

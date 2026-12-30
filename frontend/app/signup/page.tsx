@@ -8,7 +8,7 @@ import React from "react";
 
 const SignUpPage = () => {
   return (
-    <div className="relative h-screen w-full">
+    <div className="relative h-dvh sm:h-screen w-full">
       <SignUpWaves className="absolute top-0 left-0 -z-50" />
       <div className="w-full lg:max-w-7xl mx-auto p-4 h-screen  lg:flex lg:flex-row   lg:justify-center ">
         <div className="flex flex-col lg:flex-col gap-2 lg:gap-8">
@@ -28,7 +28,7 @@ const SignUpPage = () => {
             <ToggleMode />
           </div>
           {/* first part */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:h-[calc(100vh-200px)]  lg:h-[calc(100vh-400px)]  sm:justify-center sm:items-center">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:h-[calc(100vh-200px)]  lg:h-[calc(100vh-400px)]  sm:justify-center sm:items-center ">
             {/* second part */}
             <BuildYourNextOpportunity />
             {/* second part */}
