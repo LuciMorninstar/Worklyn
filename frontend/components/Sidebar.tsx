@@ -33,9 +33,7 @@ const Sidebar = () => {
       </div>
       {/* sidebarItems */}
       <CompleteProfile />
-      <div className=" w-full text-right pr-6">
-        <ToggleMode />
-      </div>
+      <div className=" w-full text-right pr-6">{/* <ToggleMode /> */}</div>
     </div>
   );
 };

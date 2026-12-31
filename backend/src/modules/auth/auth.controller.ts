@@ -34,7 +34,7 @@ export const authController = {
   async logout(req: Request, res: Response) {
     clearCookies(res);
     await authService.logout(req.cookies.refreshToken);
-    res.json({ sucess: true });
+    res.json({ success: true });
   },
 
   // this user is coming through middleware to get authenticated user.
