@@ -1,10 +1,11 @@
 import CityWaves from "@/components/layouts/CityWaves";
 import SignUpWaves from "@/components/layouts/SignUpWaves.";
 import BuildYourNextOpportunity from "@/components/signUp/BuildYourNextOpportunity";
-import SignUpForm from "@/components/signUp/SignUpForm";
+
 import ToggleMode from "@/components/ToggleMode";
 import Image from "next/image";
 import React from "react";
+import SignUpForm from "../features/auth/SignUpForm";
 
 const SignUpPage = () => {
   return (
@@ -25,7 +26,7 @@ const SignUpPage = () => {
               />
             </div>
             {/* logo */}
-            <ToggleMode />
+            {/* <ToggleMode /> */}
           </div>
           {/* first part */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:h-[calc(100vh-200px)]  lg:h-[calc(100vh-400px)]  sm:justify-center sm:items-center ">

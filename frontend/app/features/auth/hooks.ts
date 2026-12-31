@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import { useRouter } from "next/router";
-import { signUp } from "./api";
+import { useRouter } from "next/navigation";
+import { logIn, signUp } from "./api";
 import toast from "react-hot-toast";
 
 export const useSignUp = () => {
@@ -11,6 +11,18 @@ export const useSignUp = () => {
     onSuccess: () => {
       toast.success("Sucessfully Signed Up");
       router.push("/login");
+    },
+  });
+};
+
+export const useLogIn = () => {
+  const router = useRouter();
+
+  return useMutation({
+    mutationFn: logIn,
+    onSuccess: () => {
+      toast.success("Successfully Signed In");
+      router.push("/");
     },
   });
 };
